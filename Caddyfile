@@ -3,9 +3,11 @@
 }
 https://{$LAB_HOST}:8443 {
   tls internal
+  respond /peer 404
   reverse_proxy node-a:3000
 }
 https://{$LAB_HOST}:8444 {
   tls internal
+  respond /peer 404
   reverse_proxy node-b:3000
 }

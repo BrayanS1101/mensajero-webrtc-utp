@@ -1,5 +1,5 @@
 x-node: &node
-  build: .
+  build: {context: ., target: mensajero}
   networks: [mensajero]
 services:
   node-a:
@@ -14,9 +14,9 @@ services:
       PEER_URL: ws://node-a:3000/peer
       ICE_SERVERS: ${ICE_SERVERS:-[]}
   proxy:
-    image: caddy:2-alpine
+    build: {context: ., target: proxy}
     ports: ["8443:8443", "8444:8444"]
-    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificados:/data"]
+    volumes: [certificados:/data]
     environment:
       LAB_HOST: ${LAB_HOST:-localhost}
     networks: [mensajero]
