@@ -1,4 +1,8 @@
-FROM node:24-alpine
+FROM caddy:2-alpine AS proxy
+COPY Caddyfile /etc/caddy/Caddyfile
+
+
+FROM node:24-alpine AS mensajero
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
