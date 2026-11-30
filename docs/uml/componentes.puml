@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+skinparam componentStyle uml2
+package "Cliente web (uno por usuario)" {
+ [Interfaz] --> [Chat]
+ [Interfaz] --> [Archivos]
+ [Interfaz] --> [Llamada]
+ [Llamada] --> [Captura] : getUserMedia
+ [Chat] --> [Conexion] : DataChannel texto
+ [Archivos] --> [Conexion] : DataChannel binario
+ [Llamada] --> [Conexion] : pistas RTP
+ [Conexion] --> [Senalizacion cliente] : SDP / ICE
+}
+[Senalizacion cliente] --> [Proxy HTTPS] : WSS /ws
+[Interfaz] ..> [Proxy HTTPS] : HTTPS
+[Proxy HTTPS] --> [Servidor del nodo] : HTTP / WS
+[Servidor del nodo] <--> [Servidor del otro nodo] : WS /peer
+@enduml

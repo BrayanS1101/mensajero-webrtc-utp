@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+node "Equipo cliente A" { 
+ artifact "Navegador A" as A
+}
+node "Equipo cliente B" {
+ artifact "Navegador B" as B
+}
+node "Anfitrión Docker (puede alojar los clientes)" {
+ node "Docker Engine / red bridge mensajero" {
+  node "Pasarela Caddy" as C
+  node "node-a\nExpress + ws" as NA
+  node "node-b\nExpress + ws" as NB
+ }
+}
+A --> C : HTTPS/WSS TCP 8443
+B --> C : HTTPS/WSS TCP 8444
+C --> NA : HTTP/WS TCP 3000
+C --> NB : HTTP/WS TCP 3000
+NB --> NA : WS TCP 3000 /peer
+A <--> B : WebRTC / ICE\nUDP dinámico negociado
+@enduml

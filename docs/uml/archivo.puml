@@ -1,0 +1,22 @@
+@startuml
+participant Emisor as E
+participant "DataChannel fiable" as C
+participant Receptor as R
+E -> C : inicio (id, nombre, MIME, bytes, SHA-256)
+C -> R : metadatos
+loop Mientras queden bytes
+ E -> E : esperar espacio en el búfer
+ E -> C : fragmento binario <= 16 KiB
+ C -> R : fragmento en orden
+ R -> R : acumular y actualizar progreso
+end
+E -> C : fin (id)
+C -> R : fin
+R -> R : comparar tamaño y SHA-256
+alt íntegro
+ R -> E : confirmación
+ R -> R : habilitar descarga o vista previa
+else fallo o interrupción
+ R -> R : descartar parcial y avisar
+end
+@enduml

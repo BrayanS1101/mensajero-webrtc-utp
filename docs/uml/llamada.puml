@@ -1,0 +1,30 @@
+@startuml
+participant "Navegador A" as A
+participant "Nodo A" as NA
+participant "Nodo B" as NB
+participant "Navegador B" as B
+NB -> NA : conecta /peer
+A -> NA : registro
+B -> NB : registro
+NB -> NA : presencia B
+NA -> A : B disponible
+A -> NA : oferta SDP (datos + audio/video)
+NA -> NB : oferta
+NB -> B : oferta
+B -> NB : respuesta SDP
+NB -> NA : respuesta
+NA -> A : respuesta
+group Candidatos ICE (intercambio en ambos sentidos)
+ A -> NA : candidato
+ NA -> NB : candidato
+ NB -> B : candidato
+ B -> NB : candidato
+ NB -> NA : candidato
+ NA -> A : candidato
+end
+A <-> B : ICE + DTLS / canal de datos listo
+A -> B : invitación por canal de control
+B -> A : aceptación tras permiso
+A <-> B : pistas de cámara y micrófono / SRTP
+A -> B : colgar y liberar dispositivos
+@enduml
