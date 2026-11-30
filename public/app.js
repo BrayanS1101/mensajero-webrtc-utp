@@ -7,6 +7,7 @@ let crossedInvite = false
 let ws, pc, control, fileChannel, files, candidates = [], stream, stage = 'idle', generation = 0
 const open = ch => ch?.readyState === 'open'
 function update() {
+  $("remoteVideo").classList.toggle("active", stage === "active")
   $('call').disabled = !open(control) || stage !== 'idle'
   $('send').disabled = !open(control)
   $('hang').disabled = !['dialing','starting','active'].includes(stage)

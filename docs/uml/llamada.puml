@@ -23,8 +23,11 @@ group Candidatos ICE (intercambio en ambos sentidos)
  NA -> A : candidato
 end
 A <-> B : ICE + DTLS / canal de datos listo
+A -> A : pedir permisos y preparar vista local
 A -> B : invitación por canal de control
+B -> B : obtener pistas y asociarlas a sus emisores
 B -> A : aceptación tras permiso
+A -> A : asociar pistas con replaceTrack
 A <-> B : pistas de cámara y micrófono / SRTP
 A -> B : colgar y liberar dispositivos
 @enduml

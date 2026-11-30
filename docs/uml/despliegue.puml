@@ -8,7 +8,7 @@ node "Equipo cliente B" {
 }
 node "Anfitrión Docker (puede alojar los clientes)" {
  node "Docker Engine / red bridge mensajero" {
-  node "Pasarela Caddy" as C
+  node "Pasarela Caddy\nCaddyfile incluido en la imagen" as C
   node "node-a\nExpress + ws" as NA
   node "node-b\nExpress + ws" as NB
  }
