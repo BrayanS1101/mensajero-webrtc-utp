@@ -6,7 +6,7 @@ Laboratorio individual de Sistemas Distribuidos de la UTP. La propuesta conecta 
 - [Fuentes de los cuatro diagramas UML](docs/uml/)
 - [Bitácora de trabajo](BITACORA.md)
 
-La fase de investigación está preparada para revisión docente. La construcción comienza después de la aprobación de la arquitectura.
+Esta rama conserva la demostración por consola de la práctica experimental. La rama main contiene el mensajero web completo.
 
 ## Avance experimental por consola
 
