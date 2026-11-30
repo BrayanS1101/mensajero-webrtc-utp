@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id)
 const config = await (await fetch('/config')).json()
 const node = config.node
 $('title').textContent = 'Conversación · Nodo ' + node
+let crossedInvite = false
 let ws, pc, control, fileChannel, files, candidates = [], stream, stage = 'idle', generation = 0
 const open = ch => ch?.readyState === 'open'
 function update() {
@@ -22,6 +23,7 @@ function message(author, text) {
 function cmd(type, body = {}) { if (open(control)) control.send(JSON.stringify({ type, ...body })) }
 function endCall() {
   generation++
+  crossedInvite = false
   stream?.getTracks().forEach(track => track.stop())
   stream = null; $('localVideo').srcObject = null
   $('mic').textContent = 'Silenciar micrófono'; $('cam').textContent = 'Apagar cámara'
@@ -34,6 +36,21 @@ function dispose() {
   endCall(); old?.close(); $('remoteVideo').srcObject = null
   $('presence').textContent = 'Otro usuario desconectado'
 }
+async function attachMedia(media, connection) {
+  for (const track of media.getTracks()) {
+    const tr = connection.getTransceivers().find(t => t.receiver.track.kind === track.kind)
+    await tr.sender.replaceTrack(track)
+  }
+}
+async function accepted() {
+  const token = generation
+  try {
+    await attachMedia(stream, pc)
+    if (generation === token) { stage = 'active'; update() }
+  } catch {
+    if (generation === token) { $('error').textContent = 'No se pudieron conectar las pistas'; cmd('end'); endCall() }
+  }
+}
 async function capture(next) {
   const token = ++generation
   stage = 'starting'; update()
@@ -41,10 +58,8 @@ async function capture(next) {
     const media = await navigator.mediaDevices.getUserMedia({ audio:true, video:true })
     if (token !== generation) { media.getTracks().forEach(t => t.stop()); return }
     stream = media
-    for (const track of media.getTracks()) {
-      const tr = pc.getTransceivers().find(t => t.receiver.track.kind === track.kind)
-      await tr.sender.replaceTrack(track)
-    }
+    if (crossedInvite) next = 'active'
+    if (next === 'active') await attachMedia(media, pc)
     if (generation !== token) return
     $('localVideo').srcObject = media
     stage = next; update()
@@ -64,9 +79,10 @@ function bind(ch) {
       if (m.type === 'chat') message('Otro usuario', m.text)
       if (m.type === 'invite') {
         if (stage === 'idle') stage = 'incoming'
-        else if (node === 'B' && stage === 'dialing') { stage = 'active'; cmd('accept') }
+        else if (node === 'B' && stage === 'dialing') { accepted(); cmd('accept') }
+        else if (node === 'B' && stage === 'starting') crossedInvite = true
       }
-      if (m.type === 'accept' && stage === 'dialing') stage = 'active'
+      if (m.type === 'accept' && stage === 'dialing') accepted()
       if (m.type === 'end') endCall()
       update()
     }
