@@ -1,0 +1,7 @@
+{
+  "name": "pruebas-mensajero-utp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node navegador.cjs" },
+  "dependencies": { "playwright-core": "1.62.1" }
+}
