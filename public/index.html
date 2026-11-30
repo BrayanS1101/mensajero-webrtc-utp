@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mensajero · UTP</title><link rel="stylesheet" href="style.css"></head>
+<body><header><strong>Mensajero</strong><span>Sistemas Distribuidos · UTP</span></header>
+<main><div class="heading"><h1 id="title">Conversación</h1><output id="presence" role="status">Conectando…</output></div>
+<section aria-label="Videollamada"><div class="videos"><figure><video id="remoteVideo" autoplay playsinline></video><figcaption>Otro usuario</figcaption></figure><figure><video id="localVideo" autoplay muted playsinline></video><figcaption>Tu cámara</figcaption></figure></div>
+<div class="controls"><button id="call" disabled>Iniciar llamada</button><button id="accept" hidden>Aceptar llamada</button><button id="reject" hidden>Rechazar</button><button id="hang" disabled>Colgar</button><button id="mic" disabled>Silenciar micrófono</button><button id="cam" disabled>Apagar cámara</button></div><p id="callState" role="status">Sin llamada</p></section>
+<div class="panels"><section><h2>Chat</h2><ol id="messages" role="log"></ol><form id="form"><input id="message" aria-label="Mensaje" placeholder="Escribe un mensaje" maxlength="4000" required><button id="send" disabled>Enviar</button></form></section>
+<section><h2>Archivos</h2><input id="picker" aria-label="Seleccionar archivo" type="file"><button id="upload" disabled>Enviar archivo</button><div id="transfers" role="log"></div></section></div>
+<p role="alert" id="error"></p></main><script type="module" src="app.js"></script></body></html>
