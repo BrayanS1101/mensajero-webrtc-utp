@@ -1,0 +1,27 @@
+x-node: &node
+  build: .
+  networks: [mensajero]
+services:
+  node-a:
+    <<: *node
+    environment:
+      NODE_ID: A
+      ICE_SERVERS: ${ICE_SERVERS:-[]}
+  node-b:
+    <<: *node
+    environment:
+      NODE_ID: B
+      PEER_URL: ws://node-a:3000/peer
+      ICE_SERVERS: ${ICE_SERVERS:-[]}
+  proxy:
+    image: caddy:2-alpine
+    ports: ["8443:8443", "8444:8444"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificados:/data"]
+    environment:
+      LAB_HOST: ${LAB_HOST:-localhost}
+    networks: [mensajero]
+networks:
+  mensajero:
+    driver: bridge
+volumes:
+  certificados:

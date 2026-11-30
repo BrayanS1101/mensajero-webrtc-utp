@@ -7,3 +7,7 @@ Sesión asistida por Codex, iniciada aproximadamente a las 18:15 (Bogotá). Se r
 El sistema no disponía de Java en el PATH. Para renderizar los diagramas se utilizó PlantUML con el runtime Java incluido en PyCharm. La propuesta queda pendiente de revisión docente.
 
 Tiempo de preparación y verificación del informe en esta sesión: aproximadamente 8 minutos.
+
+## 30 de noviembre · Construcción experimental
+
+Por indicación del usuario se continúa como ejercicio de prueba de Codex. Esta decisión no acredita aprobación docente. Se implementaron los servidores, el enlace por nombre, el cliente de consola y el despliegue con proxy HTTPS. La IA generó el código y preparó las pruebas.
