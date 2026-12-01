@@ -49,3 +49,17 @@ Los logs muestran nodo, sentido, tipo, identificador y texto de la prueba. Al re
 - [Investigación](docs/Investigacion.pdf)
 - [Diagramas UML editables](docs/uml/)
 - [Bitácora](BITACORA.md)
+- [Manual técnico, manual de usuario y explicación del proyecto](docs/Documento-final.pdf)
+- [Video de demostración con ambos navegadores y subtítulos en español](docs/Demostracion.mp4)
+- [Rama del primer avance por consola](https://github.com/BrayanS1101/mensajero-webrtc-utp/tree/avance-consola)
+
+## Repetir las pruebas de navegador
+
+Con los servicios en ejecución en localhost, ambos nodos libres, Chrome instalado y Node.js 24 o posterior, ejecuta:
+
+```sh
+npm --prefix pruebas ci
+npm --prefix pruebas test
+```
+
+La prueba abre dos contextos temporales de Chrome con dispositivos multimedia sintéticos. Comprueba presencia, chat, RTP de audio y video, controles, permisos e integridad de archivos en los receptores. El navegador de prueba permite el certificado local en esos contextos. Para uso interactivo sigue las instrucciones de confianza anteriores.
